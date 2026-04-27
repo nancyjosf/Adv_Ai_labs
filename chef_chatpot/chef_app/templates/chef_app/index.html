@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chef</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=chef_hat" />
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<div class="max-w-3xl mx-auto mt-10 bg-white p-10 rounded shadow">
+
+    <h2 class="text-xl mb-4 text-green-600 text-center font-bold ">AI Chef <span class="material-symbols-outlined">
+chef_hat
+</span></h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <textarea name="ingredients" placeholder="Tomato, Eggs"
+            class="w-full border p-2 mb-3">{{ ingredients }}</textarea>
+
+        <input type="file" name="Food_image" class="mb-3">
+
+        <button class="bg-green-500 text-white w-full p-2">
+            Get Recipes
+        </button>
+    </form>
+
+    {% if error %}
+        <p class="text-red-500 mt-3">{{ error }}</p>
+    {% endif %}
+
+    {% if results %}
+        {% for meal in results.meals %}
+            <div class="border mt-4 p-3">
+
+                <h3 class="text-green-600">
+                    {{ meal.meal_name }} ({{ meal.cooking_time }})
+                </h3>
+
+                <p><b>Ingredients:</b></p>
+                <ul>
+                    {% for item in meal.ingredients %}
+                        <li>{{ item.name }} - {{ item.status }}</li>
+                    {% endfor %}
+                </ul>
+
+                <p><b>Steps:</b></p>
+                <ol>
+                    {% for step in meal.instructions %}
+                        <li>{{ step }}</li>
+                    {% endfor %}
+                </ol>
+
+            </div>
+        {% endfor %}
+    {% endif %}
+
+</div>
+
+</body>
+</html>
