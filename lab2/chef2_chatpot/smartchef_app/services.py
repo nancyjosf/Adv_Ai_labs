@@ -1,0 +1,40 @@
+import os
+import csv
+import base64
+from unittest import result
+from unittest import result
+from dotenv import load_dotenv
+from pydantic import BaseModel
+from tavily import TavilyClient
+from langchain.tools import tool
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langgraph.checkpoint.memory import InMemorySaver
+from langchain.messages import HumanMessage, ToolMessage, RemoveMessage
+from langchain.agents.middleware import before_agent
+from langchain.agents import AgentState
+from langgraph.runtime import Runtime
+
+load_dotenv()
+
+system_prompt = """
+You are a Nutrition AI Assistant Agent.
+Your job:
+- Analyze meals from text or images.
+- Estimate calories and nutrition values.
+- Search for healthy food places if user asks.
+- Store meal data in CSV if requested.
+
+Rules:
+- STRICTLY respond in English only.
+- Do NOT give medical diagnoses or strict diet plans.
+- Always include this disclaimer:
+"This is not medical or dietary advice. Consult a qualified professional."
+"""
+class MealData(BaseModel):
+    meal_description: str
+    calories: int
+    summary: str
+    goal: str
+
+
