@@ -38,3 +38,9 @@ class MealData(BaseModel):
     goal: str
 
 
+def search_healthy_food(query: str, city: str) -> str:
+  """Search for healthy restaurants or grocery stores using Tavily."""
+  client = TavilyClient()
+  full_query = f"healthy food {query} in {city}"
+  result = client.search(full_query)
+  return str(result)
