@@ -63,3 +63,12 @@ def store_meal_data(meal: MealData) -> str:
             meal.goal
         ])
     return "Meal data has been saved to your records successfully."
+
+@before_agent
+def trim_messages(state: AgentState, runtime: Runtime) -> AgentState:
+    """Clean up tool messages to save tokens."""
+    trimmed = [
+        msg for msg in state["messages"]
+        if isinstance(msg, ToolMessage) or msg.content == ""
+    ]
+    return {"messages": [RemoveMessage(msg.id) for msg in trimmed]}
