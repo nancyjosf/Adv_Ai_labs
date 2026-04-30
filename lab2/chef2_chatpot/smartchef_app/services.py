@@ -1,7 +1,6 @@
 import os
 import csv
 import base64
-
 from dotenv import load_dotenv
 from pydantic import BaseModel
 from tavily import TavilyClient
