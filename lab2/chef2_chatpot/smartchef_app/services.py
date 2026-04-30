@@ -72,3 +72,11 @@ def trim_messages(state: AgentState, runtime: Runtime) -> AgentState:
         if isinstance(msg, ToolMessage) or msg.content == ""
     ]
     return {"messages": [RemoveMessage(msg.id) for msg in trimmed]}
+
+nutrition_agent = create_agent(
+    "gpt-4o-mini", 
+    system_prompt=system_prompt,
+    tools=[search_healthy_food, store_meal_data],
+    checkpointer=InMemorySaver(),
+    middleware=[trim_messages]
+)
