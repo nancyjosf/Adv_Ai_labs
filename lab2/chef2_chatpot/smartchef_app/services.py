@@ -44,3 +44,22 @@ def search_healthy_food(query: str, city: str) -> str:
   full_query = f"healthy food {query} in {city}"
   result = client.search(full_query)
   return str(result)
+
+@tool
+def store_meal_data(meal: MealData) -> str:
+    """Store meal data in CSV file."""
+    file_path = "meals.csv"
+    file_exists = os.path.isfile(file_path)
+    
+    with open(file_path, mode="a", newline="") as file:
+        writer = csv.writer(file)
+        if not file_exists:
+            writer.writerow(["Description", "Calories", "Summary", "Goal"])
+        
+        writer.writerow([
+            meal.meal_description,
+            meal.calories,
+            meal.summary,
+            meal.goal
+        ])
+    return "Meal data has been saved to your records successfully."
